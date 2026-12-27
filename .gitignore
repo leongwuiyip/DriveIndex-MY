@@ -1,0 +1,22 @@
+# Local Python environment
+.venv/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration; keep the example tracked
+.env
+.env.*
+!.env.example
+
+# Downloaded source data
+/data/raw/
+
+# macOS-generated files
+.DS_Store
