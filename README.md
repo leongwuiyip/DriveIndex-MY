@@ -78,7 +78,9 @@ The official dataset source: https://data.gov.my/data-catalogue/registration_tra
 | state | State or registered channel recorded by JPJ |
 
 - Sample row
-A sample record will be added after inspecting the selected source files
+| | date_reg | type | maker | model | colour | fuel | state |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 2025-01-01 | motokar | BYD | Seal | white | electric | Rakan Niaga |
 
 - Source format
 Parquet
