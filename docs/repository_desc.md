@@ -1,14 +1,14 @@
-| Location | Responsibility |
-| --- | --- |
-| README.md | Project overview, status, and instructions |
-| .gitignore | Excludes local files |
-| requirements.txt | Records Python dependencies and versions |
-| .env.example | Documents configuration variable names using example values, such as database connection settings|
-| docs/ | Holds learning notes, roadmap, design explanation |
-| etl/ | Contains the Python code that reads, validates, prepares, and loads JPJ data. |
-| migrations/ | Holds numbered SQL files that define changes to the database structure. |
-| backend/ | Contains FastAPI application and database-querying code.|
-| frontend/ | Contians the browser interface. |
-| tests/ | Holds automated tests for Python code. |
-| compose.yaml | Defines how application services run together through Docker Compose. |
+| Location | Responsibility | Current Status |
+| --- | --- | --- |
+| README.md | Project overview, status, and instructions | Implemented |
+| .gitignore | Excludes local files | Implemented |
+| requirements.txt | Records Python dependencies and versions | Implemented |
+| .env.example | Documents configuration variable names using example values, such as database connection settings| Empty Placeholder |
+| docs/ | Holds learning notes, roadmap, design explanation | Implemented |
+| etl/ | Inspect source data; eventually download, validate, and load it | Inspection Implemented|
+| migrations/ | Define database structure changes | Placeholder |
+| backend/ | Serve dashboard data through FastAPI | Placeholder |
+| frontend/ | Display hte dashboard | Placeholder |
+| tests/ | Verify application behaviour | Placeholder |
+| compose.yaml | Coordinate application services | Empty placeholder |
 

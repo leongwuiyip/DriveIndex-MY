@@ -3,7 +3,7 @@
 DriveIndex-MY is a dashboard for exploring Malaysian car registration trends using official JPJ open data published through data.gov.my. The planned application combines a Python ETL pipeline, PostgreSQL database, FastAPI backend, and interactive web dashboard. 
 
 ## Project Status
-Stage 1: Early development. Currently defining the MVP, documenting the architecture, and preparing for dataset exploration
+Stage 2: Exploring and validating the 2024 and 2025 dataset
 
 ## Overview
 Who is it for?
@@ -11,7 +11,7 @@ Who is it for?
 - Researchers: Explore patterns in Malaysian car registrations to support further research
 - Market analysts: Use registration trends to support exploratory market analysis
 
-What question does it answers?
+What questions does it answer?
 - Which models have the most registrations within a selected period
 - How does a model's registration volume change over time?
 - How do registration trends differ across fuel categories?
@@ -25,7 +25,6 @@ The goal of this project is to build and understand an end-to-end application, w
 ### Implemented Features
 No application features implemented yet.
 
-### MVP - Planned Features
 ### MVP — Planned Features
 - **Market snapshot:** Total registrations, leading model, EV and hybrid share, and latest complete month versus the previous month.
 - **Model and maker leaderboards:** Top 10 models or makers, filterable by date range, fuel category, and vehicle type.
@@ -47,7 +46,7 @@ JPJ Parquet files -> Python ETL -> PostgreSQL -> FastAPI -> Web dashboard
 
 | Component | Proposed Choice | Status |
 | --- | --- | --- |
-| Data Processing | pandas + PyArrow | Planned|
+| Data Processing | pandas + PyArrow | In Use |
 | Database | PostgreSQL | Planned |
 | Database access | Psycopg + SQL | Planned |
 | Database Schema Changes | Numbered SQL migration files | Planned |
@@ -57,7 +56,7 @@ JPJ Parquet files -> Python ETL -> PostgreSQL -> FastAPI -> Web dashboard
 | Frontend API requests | fetch | Planned |
 | Backend API | FastAPI | Planned |
 | Environment | venv | Configured |
-| Dependencies | requirements file with pinned versions | Planned |
+| Dependencies | requirements file with pinned versions | Configured |
 | Testing | pytest | Planned |
 | Code checks | linting, tool to be decided | Under evaluation |
 | Deployment | To be decided | Under evaluation |
@@ -67,6 +66,7 @@ JPJ Parquet files -> Python ETL -> PostgreSQL -> FastAPI -> Web dashboard
 The official dataset source: https://data.gov.my/data-catalogue/registration_transactions_car
 
 - Source fields
+
 | Field | Meaning |
 | --- | --- | 
 | date_reg | Registration date |
@@ -78,9 +78,10 @@ The official dataset source: https://data.gov.my/data-catalogue/registration_tra
 | state | State or registered channel recorded by JPJ |
 
 - Sample row
-| | date_reg | type | maker | model | colour | fuel | state |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 2025-01-01 | motokar | BYD | Seal | white | electric | Rakan Niaga |
+
+| date_reg | type | maker | model | colour | fuel | state |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2025-01-01 | motokar | BYD | Seal | white | electric | Rakan Niaga |
 
 - Source format
 Parquet
@@ -94,11 +95,8 @@ Planned data ingestion: Download and cache the selected annual Parquet files loc
 - Caveats
 This dataset records car registrations, which may occur on different dates from purchases. Unregistered vehicles are excluded. Registration counts support analysis of registration trends and should be interpreted carefully when discussing sales or market demand.
 
-- Data attribution and licensing
-
-
 ## Getting Started
-Setup instructions will be added once the first ETL workflow is runnable
+[ETL inspection setup](etl/README.md)
 
 ## Testing
 Tests have not been implemented yet
@@ -107,7 +105,7 @@ Tests have not been implemented yet
 See the [project roadmap](docs/roadmap.md)
 
 ## Engineering Decisions
-Decisions will be documented as implementation progresses.
+See the [engineering decisions](docs/engineering-decisions.md)
 
 ## License and Attribution
 
