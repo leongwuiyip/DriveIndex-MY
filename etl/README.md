@@ -12,15 +12,20 @@ The script checks for sample records, datatypes of each column, missing values i
 - The downloaded source file
 
 ## Input
-- Expected path: data/raw/cars_2025.parquet
+- Expected pattern: data/raw/cars_<year>.parquet
 - Format: Parquet
 - Source: https://storage.data.gov.my/transportation/cars_2025.parquet 
 
 ## Running the Script
 Run from the repository root:
 ```bash
-python etl/pipeline.py
+python etl/inspect_data.py --year 2024
+python etl/inspect_data.py --year 2025
 ```
+- --year selects the file and expected registration year.
+- Omitting it defaults to 2025
+- the selected file must already exist locally
+
 
 ## Current Checks
 - Registration count and sample records
@@ -38,7 +43,6 @@ No database records or output files are currently created
 
 ## Current Limitations
 - The source file must be downloaded manually.
-- The input path and selected year are hard-coded.
 - Naming checks currently inspect model names within each maker.
 - Automated downloading and PostgreSQL loading are not implemented.
 

@@ -1,8 +1,7 @@
 # DriveIndex-MY Roadmap
 
 ## Current Focus
-Inspect the 2025 registration dataset, verify the findings,
-and document data-quality issues before designing the database.
+Preparing the PostgreSQL schema
 
 ## Milestone 1 — Repository Setup
 - [x] Organise the repository structure.
@@ -16,12 +15,12 @@ The repository contains clear project documentation, and another
 developer can recreate the Python environment.
 
 ## Milestone 2 — Dataset Exploration
-- [x] Complete and verify the 2025 inspection script.
+- [x] Complete and verify the year-selectable inspection script.
 - [x] Check row counts, data types, date coverage, and missing values.
 - [x] Inspect fuel, vehicle-type, and state categories.
-- [x] Investigate maker/model capitalisation and whitespace issues within each maker.
+- [x] Investigate model cpitalisation within each maker and whitespace issues within each maker.
 - [x] Document findings in data-understanding.md.
-- [ ] Inspect the 2024 file and compare its structure with 2025.
+- [x] Inspect the 2024 file and compare its structure with 2025.
 
 Complete when:
 The inspection can be rerun from the repository root, the documented
