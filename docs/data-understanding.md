@@ -23,11 +23,17 @@
 
 ### File Information
 **Source-URL**: https://data.gov.my/data-catalogue/registration_transactions_car
+
 **Download-URL**: https://storage.data.gov.my/transportation/cars_2025.parquet
+
 **Download date**: 28-12-2026
+
 **Verification date**: 28-12-2026
+
 **File Name**: cars_2025.parquet
+
 **Row Count**: 870327
+
 **Date Coverage**: 01-01-2025 to 31-12-2025
 
 There are no records with missing values in any fields
@@ -67,11 +73,17 @@ Which five maker-model pairs have the most registrations?
 
 ### File Information
 **Source-URL**: https://data.gov.my/data-catalogue/registration_transactions_car
+
 **Download-URL**: https://storage.data.gov.my/transportation/cars_2024.parquet
+
 **Download date**: 28-12-2026
+
 **Verification date**: 29-12-2026
+
 **File Name**: cars_2024.parquet
+
 **Row Count**: 856292
+
 **Date Coverage**: 01-01-2024 to 31-12-2024
 
 There are no records with missing values in any fields
