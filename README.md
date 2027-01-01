@@ -3,7 +3,7 @@
 DriveIndex-MY is a dashboard for exploring Malaysian car registration trends using official JPJ open data published through data.gov.my. The planned application combines a Python ETL pipeline, PostgreSQL database, FastAPI backend, and interactive web dashboard. 
 
 ## Project Status
-Stage 2: Exploring and validating the 2024 and 2025 dataset
+Stage 3: Local PostgreSQL setup and initial schema verified.
 
 ## Overview
 Who is it for?
@@ -47,9 +47,9 @@ JPJ Parquet files -> Python ETL -> PostgreSQL -> FastAPI -> Web dashboard
 | Component | Proposed Choice | Status |
 | --- | --- | --- |
 | Data Processing | pandas + PyArrow | In Use |
-| Database | PostgreSQL | Planned |
+| Database | PostgreSQL | Configured locally |
 | Database access | Psycopg + SQL | Planned |
-| Database Schema Changes | Numbered SQL migration files | Planned |
+| Database Schema Changes | Numbered SQL migration files | Initial migration implemented |
 | Frontend | To be decided | Under evaluation |
 | Charts | To be decided | Under evaluation |
 | Styling | CSS | Planned |
@@ -98,8 +98,60 @@ This dataset records car registrations, which may occur on different dates from 
 ## Getting Started
 [ETL inspection setup](etl/README.md)
 
+### Creating the Schema Tables
+1. Prequisites: Docker with its engine running, Python, and [dependencies](requirements.txt)
+
+2. Creating .env from .env.example
+```bash
+cp -n .env.example .env
+```
+Open .env in your editor and replace the example values with your local configuration
+
+3. Starting PostgreSQL
+```bash
+docker compose up -d db
+```
+
+4. Applying the initial migration.
+```bash
+docker compose exec -T db psql \
+  -U <username> \
+  -d driveindex \
+  -v ON_ERROR_STOP=1 \
+  --single-transaction \
+  -f - \
+  < migrations/001_create_registrations.sql
+```
+Replace ```<username>```, including the bracker, with own configured username before execution
+
+5. Connecting through psql.
+```bash
+docker compose exec db psql -U <username> -d driveindex
+```
+
+Replace <username> with own configured username before execution
+
+6. Stopping the service while preserving its named volume.
+\q
+Enter while in psql service to exit psql.
+
+```bash
+docker compose stop db
+```
+Used to stop PostgreSQL service.
+
+#### Tables
+- Registrations
+- Vehicle Types
+- Fuel Types
+- Makers
+- Maker Models
+- Registration States
+
+Migration [Link](/migrations/001_create_registrations.sql)
+
 ## Testing
-Tests have not been implemented yet
+[Manual SQL schema verification](tests/sql/README.md) is available. Automated pytest coverage is planned.
 
 ## Roadmap
 See the [project roadmap](docs/roadmap.md)

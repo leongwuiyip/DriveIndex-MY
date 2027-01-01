@@ -1,7 +1,7 @@
 # DriveIndex-MY Roadmap
 
 ## Current Focus
-Preparing the PostgreSQL schema
+Implement Python database connectivity, then begin loading registration data through Psycopg
 
 ## Milestone 1 — Repository Setup
 - [x] Organise the repository structure.
@@ -27,8 +27,8 @@ The inspection can be rerun from the repository root, the documented
 findings match its results, and potential cleaning issues are recorded.
 
 ## Milestone 3 — PostgreSQL and ETL
-- [ ] Design the registrations table based on the observed data.
-- [ ] Create and document the initial schema migration.
+- [x] Design the registrations table based on the observed data.
+- [x] Create and document the initial schema migration.
 - [ ] Implement downloading and local caching of annual source files.
 - [ ] Implement validation and loading through Psycopg.
 - [ ] Make imports safe to rerun without increasing counts incorrectly.
@@ -66,7 +66,7 @@ and their calculations are documented and verified.
 
 ## Milestone 6 — Packaging and Deployment
 - [ ] Containerise the application services.
-- [ ] Configure Docker Compose with persistent PostgreSQL storage.
+- [x] Configure Docker Compose with persistent PostgreSQL storage.
 - [ ] Configure automated tests and linting in GitHub Actions.
 - [ ] Measure storage and runtime requirements.
 - [ ] Evaluate suitable free-tier deployment options.
